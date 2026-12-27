@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Francesco | Sviluppatore software e cybersecurity</title>
+<meta name="description" content="Portfolio di Francesco: sistemi operativi, programmazione di basso livello, web e sicurezza informatica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a1c;--panel:rgba(30,39,54,.55);--line:#2a3546;--text:#d9e1ec;--muted:#9aa8bc;--cyan:#4fd8eb;--indigo:#8b9cff;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:1.05rem/1.7 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(rgba(180,190,255,.12) 1px,transparent 1px) 0 0/28px 28px,radial-gradient(700px at 85% 5%,rgba(139,156,255,.22),transparent),radial-gradient(600px at 0% 100%,rgba(79,216,235,.12),transparent),linear-gradient(170deg,#04050f 0%,#0b1030 45%,#171246 75%,#0a0b1f 100%)}
+a{color:var(--cyan);text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1080px,92%);margin:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--bg);padding:.5rem}
+header{position:fixed;inset:0 0 auto;z-index:10;background:rgba(5,7,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;min-height:4rem}
+.logo{font:700 1rem var(--mono);color:var(--text)}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav ul a{color:var(--muted)}nav ul a:hover{color:var(--cyan)}
+#menu{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:.4rem .8rem;border-radius:6px;font:400 .9rem var(--mono)}
+section{padding:6rem 0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08;letter-spacing:-.03em}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:2rem;letter-spacing:-.02em}
+h3{font-size:1.3rem;line-height:1.35;margin-bottom:.6rem}
+p{color:var(--muted);max-width:65ch}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-top:7rem}
+.hero p{margin:1.2rem 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.65rem 1.2rem;border:1px solid var(--line);border-radius:8px;color:var(--text);font-weight:500;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.btn.main{background:var(--cyan);border-color:var(--cyan);color:#061014}
+.term,.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px)}
+.term{font:400 .88rem/2 var(--mono);min-width:0;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.bar{padding:.5rem 1rem;border-bottom:1px solid var(--line);color:var(--muted)}
+.body{padding:1.2rem;min-height:15rem}
+.ps{color:var(--indigo)}
+#typed{color:var(--cyan)}
+.cur{display:inline-block;width:.55em;height:1.1em;background:var(--cyan);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+.card{padding:1.6rem;min-width:0;display:flex;flex-direction:column;gap:.6rem;transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:rgba(79,216,235,.6);box-shadow:0 0 30px rgba(79,216,235,.1)}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.4rem 0}
+.tags li{font:400 .78rem var(--mono);padding:.2rem .6rem;border:1px solid var(--line);border-radius:5px;background:rgba(139,156,255,.08)}
+.projects{grid-template-columns:repeat(2,1fr)}
+.wide{grid-column:1/-1}
+.card .btns{margin-top:auto;padding-top:.6rem}
+.badge{align-self:flex-start;font:400 .76rem var(--mono);padding:.15rem .7rem;border-radius:99px;border:1px solid;color:#f0c674}
+.badge.ok{color:#6ee7b7}
+.hex{font:400 .75rem/1.8 var(--mono);color:var(--muted);background:#090c11;padding:.8rem;border-radius:8px;overflow-x:auto}
+footer{border-top:1px solid var(--line);padding:4rem 0 2rem}
+footer small{display:block;margin-top:3rem;color:var(--muted)}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:800px){
+.hero,.grid{grid-template-columns:minmax(0,1fr)}
+#menu{display:block}
+nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem 4%}
+nav ul.open{display:flex}
+nav ul a{display:block;padding:.7rem 0}
+section{padding:4rem 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Vai al contenuto</a>
+<header>
+<nav class="wrap" aria-label="Principale">
+<a class="logo" href="#top">&lt;Francesco /&gt;</a>
+<button id="menu" aria-expanded="false" aria-controls="links">menu</button>
+<ul id="links">
+<li><a href="#chi-sono">Chi sono</a></li>
+<li><a href="#competenze">Competenze</a></li>
+<li><a href="#progetti">Progetti</a></li>
+<li><a href="#contatti">Contatti</a></li>
+</ul>
+</nav>
+</header>
+
+<main id="main" class="wrap">
+<div class="hero" id="top">
+<div>
+<h1>Capisco le cose aprendo il cofano.</h1>
+<p>Sono Francesco, studente al 5° anno di Informatica e Telecomunicazioni, sviluppatore software e appassionato di cybersecurity.</p>
+<div class="btns">
+<a class="btn main" href="#progetti">Guarda i progetti</a>
+<a class="btn" href="[LINK_GITHUB]" target="_blank" rel="noopener">GitHub</a>
+</div>
+</div>
+<div class="term" role="img" aria-label="Terminale: Low-Level Developer, Web Developer, Cybersecurity Enthusiast">
+<div class="bar">francesco@sector0: ~</div>
+<div class="body" aria-hidden="true">
+<div><span class="ps">$</span> whoami</div>
+<div>&gt; <span id="typed">Low-Level Developer</span><span class="cur"></span></div>
+<div><span class="ps">$</span> ls ~/progetti</div>
+<div>sector0/&nbsp;&nbsp;fsp/&nbsp;&nbsp;lab/</div>
+</div>
+</div>
+</div>
+
+<section id="chi-sono" class="reveal">
+<h2>Chi sono</h2>
+<p>Frequento il 5° anno di Informatica e Telecomunicazioni. Mi appassiona l’informatica a 360 gradi: dallo sviluppo web alla programmazione di basso livello, dai sistemi operativi alla sicurezza. Mi interessa l’architettura dei calcolatori, capire cosa succede sotto il cofano e ispezionare i dati anche quando qualcosa va storto.</p>
+</section>
+
+<section id="competenze" class="reveal">
+<h2>Competenze</h2>
+<div class="grid">
+<article class="card"><h3>Low-level e sistemi</h3><ul class="tags"><li>Assembly NASM</li><li>16-bit Real Mode</li><li>C</li><li>Rust</li><li>Go</li></ul></article>
+<article class="card"><h3>Software e web</h3><ul class="tags"><li>Java</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></article>
+<article class="card"><h3>Cybersecurity e tooling</h3><ul class="tags"><li>Sicurezza web</li><li>Burp Suite</li><li>Testing e intercettazione</li></ul></article>
+</div>
+</section>
+
+<section id="progetti" class="reveal">
+<h2>Progetti in evidenza</h2>
+<div class="grid projects">
+<article class="card">
+<span class="badge">In arrivo su GitHub</span>
+<h3>Sector0: sistema operativo in Assembly</h3>
+<p>Un sistema operativo scritto interamente da zero in Assembly (NASM) che gira in 16-bit Real Mode. Al centro: architettura x86, bootloader e gestione di basso livello.</p>
+<pre class="hex" aria-label="Indirizzo di caricamento e firma del boot sector">[org 0x7C00]
+times 510-($-$$) db 0
+dw 0xAA55</pre>
+<ul class="tags"><li>Assembly</li><li>NASM</li><li>16-bit Real Mode</li><li>OS Dev</li></ul>
+<div class="btns"><a class="btn" href="[LINK_REPO_SECTOR0_GITHUB]" target="_blank" rel="noopener">Segui il repository</a></div>
+</article>
+<article class="card">
+<span class="badge ok">Pubblicato</span>
+<h3>FSP: File Spectre</h3>
+<p>Utility da riga di comando in C che legge file di testo e simili e funziona da hex dumper, per ispezionare il contenuto grezzo e leggere eventuali byte corrotti.</p>
+<pre class="hex" aria-label="Esempio illustrativo di hex dump">00000000  46 69 6c 65 20 53 70 65  |File Spe|
+00000008  63 74 72 65 00 ff 0a     |ctre...|</pre>
+<ul class="tags"><li>C</li><li>CLI</li><li>Hex Dumper</li><li>File Reader</li><li>GitHub</li></ul>
+<div class="btns"><a class="btn main" href="[LINK_REPO_FSP_GITHUB]" target="_blank" rel="noopener">Apri il repository</a></div>
+</article>
+<article class="card wide">
+<h3>Altri progetti e ricerca</h3>
+<p>Sperimentazione continua tra sviluppo web, tool in Go e Rust e analisi di sicurezza web, con test e laboratorio in Burp Suite.</p>
+<ul class="tags"><li>Web</li><li>Go</li><li>Rust</li><li>Burp Suite</li></ul>
+</article>
+</div>
+</section>
+</main>
+
+<footer id="contatti">
+<div class="wrap">
+<h2>Contatti</h2>
+<p style="margin-bottom:1.5rem">Codice e progetti sono sul mio GitHub.</p>
+<div class="btns">
+<a class="btn main" href="[LINK_GITHUB]" target="_blank" rel="noopener">GitHub</a>
+</div>
+<small>© <span id="year">2026</span> Francesco</small>
+</div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const $ = s => document.querySelector(s);
+$('#year').textContent = new Date().getFullYear();
+
+const menu = $('#menu'), links = $('#links');
+const setMenu = open => { links.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else {
+  document.documentElement.classList.remove('js');
+}
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const roles = ['Low-Level Developer', 'Web Developer', 'Cybersecurity Enthusiast'];
+  const out = $('#typed');
+  let r = 0, i = roles[0].length, del = true;
+  (function tick() {
+    const word = roles[r];
+    i += del ? -1 : 1;
+    out.textContent = word.slice(0, i);
+    let wait = del ? 40 : 80;
+    if (!del && i === word.length) { del = true; wait = 1600; }
+    else if (del && i === 0) { del = false; r = (r + 1) % roles.length; }
+    setTimeout(tick, wait);
+  })();
+}
+</script>
+</body>
+</html>
